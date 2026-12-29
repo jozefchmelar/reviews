@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<main class="article-page">
+  <a class="back-link" href="{{ '/' | relative_url }}">← ALL REVIEWS</a>
+  <article>
+    <header class="article-header">
+      <p class="eyebrow">{{ page.category | escape }} <span class="article-divider">/</span> {{ page.location | escape }}</p>
+      <h1>{{ page.title | escape }}<span>.</span></h1>
+      <p class="article-deck">{{ page.excerpt | escape }}</p>
+      <div class="article-meta">
+        <div>{% include stars.html rating=page.rating %} <span class="rating-number">{{ page.rating }}.0 <span>/ 5</span></span></div>
+        <p>BY JOZEF <span>·</span> {{ page.date | date: "%B %-d, %Y" }}{% if page.sample %} <span>·</span> FICTIONAL SAMPLE{% endif %}</p>
+      </div>
+    </header>
+    <div class="article-body">{{ content }}</div>
+  </article>
+  <div class="article-end"><span>✳</span><p>Thanks for reading.</p><a href="{{ '/' | relative_url }}">EXPLORE MORE REVIEWS →</a></div>
+</main>

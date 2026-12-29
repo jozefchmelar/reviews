@@ -1,0 +1,37 @@
+---
+layout: default
+home: true
+---
+{% assign reviews = site.pages | where: "layout", "review" | sort: "date" | reverse %}
+{% assign categories = reviews | map: "category" | uniq | sort %}
+<main class="page">
+  <section class="intro"><div><p class="eyebrow intro-label"><span></span> THE INDEPENDENT REVIEW JOURNAL</p><h1>A good place<br>is <em>worth sharing.</em></h1><p class="intro-copy">A personal collection of places, experiences, and honest opinions. The good, the great, and everything in between.</p><a class="intro-link" href="#reviews">EXPLORE THE REVIEWS <span aria-hidden="true">↓</span></a></div><div class="intro-aside"><span class="aside-star">✳</span><p>A LITTLE<br>MORE<br><em>considered.</em></p><span>REVIEWS BY JOZEF</span></div></section>
+  <section class="reviews-section" id="reviews">
+    <div class="section-heading"><div><p class="eyebrow">THE JOURNAL <span class="heading-line"></span> EST. 2026</p><h2>The reviews<span>.</span></h2></div><p>Thoughtful takes on places<br>worth knowing about.</p></div>
+    <div class="filter-bar">
+      <div class="filters" aria-label="Filter reviews by category">
+        <button class="filter active" type="button" data-filter="" aria-pressed="true">All reviews <span>{{ reviews.size }}</span></button>
+        {% for category in categories %}<button class="filter" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>{% endfor %}
+      </div>
+      <label class="search"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search reviews</span><input type="search" placeholder="Search reviews" data-search-input></label>
+    </div>
+    {% if reviews.size > 0 %}
+    <div class="review-grid">
+      {% for review in reviews %}
+      {% capture search_text %}{{ review.title }} {{ review.category }} {{ review.location }} {{ review.excerpt }}{% endcapture %}
+      <article class="review-card{% if forloop.first %} featured{% endif %}" data-review data-category="{{ review.category | escape }}" data-search="{{ search_text | downcase | escape }}">
+        <div class="card-top"><span class="eyebrow">{{ review.category | escape }}</span><span class="card-number">{% if forloop.first %}THE LATEST REVIEW{% else %}A JOZEF’S REVIEW{% endif %}</span></div>
+        <h3><a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a></h3>
+        <p class="card-excerpt">{{ review.excerpt | escape }}</p>
+        <div class="card-bottom"><div>{% include stars.html rating=review.rating %}<span class="rating-number">{{ review.rating }}.0 <span>/ 5</span></span></div><a class="read-link" href="{{ review.url | relative_url }}" aria-label="Read review of {{ review.title | escape }}">READ REVIEW <span aria-hidden="true">↗</span></a></div>
+        <div class="card-meta"><span>{{ review.location | escape }}</span><span>{{ review.date | date: "%B %-d, %Y" }}{% if review.sample %} · SAMPLE{% endif %}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="empty-state" data-empty hidden>No reviews found. Try a different search or category.</p>
+    {% else %}
+    <p class="empty-state">No reviews yet. Check back soon.</p>
+    {% endif %}
+  </section>
+  <section class="closing-note"><span class="closing-symbol">✳</span><div><p class="eyebrow">A NOTE FROM JOZEF</p><h2>For the curious<br><em>and the discerning.</em></h2></div><p>Because a thoughtful recommendation can make all the difference. Thanks for being here.</p></section>
+</main>

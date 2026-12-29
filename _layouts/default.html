@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+  <title>{% if page.title %}{{ page.title | escape }} | Jozef's Reviews{% else %}Jozef's Reviews | Good places, honest takes{% endif %}</title>
+  <link rel="stylesheet" href="{{ '/public/styles.css' | relative_url }}">
+  <link rel="icon" href="{{ '/public/favicon.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+  <div class="topline"><span>Independent opinions, thoughtfully considered.</span><span>EST. 2026</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Jozef's Reviews home">Jozef's <em>Reviews</em><span class="wordmark-dot">.</span></a>
+    <p>A PERSONAL GUIDE TO THE GOOD STUFF</p>
+  </header>
+  <nav class="navigation" aria-label="Main navigation"><a href="{{ '/' | relative_url }}">THE REVIEWS</a><span>GOOD PLACES. HONEST TAKES.</span></nav>
+  {{ content }}
+  <footer class="footer"><a class="footer-brand" href="{{ '/' | relative_url }}">Jozef's <em>Reviews</em>.</a><p>Good places are meant to be shared.</p><span>INDEPENDENTLY WRITTEN &amp; REVIEWED</span></footer>
+  {% if page.home %}<script src="{{ '/public/site.js' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>

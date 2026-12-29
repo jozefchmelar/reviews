@@ -1,0 +1,18 @@
+title: "Jozef's Reviews"
+description: "A personal collection of places, experiences, and honest opinions."
+baseurl: "/reviews"
+url: "https://jozefchmelar.github.io"
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - tests
+  - dist
+  - node_modules
+defaults:
+  - scope:
+      path: "reviews"
+      type: "pages"
+    values:
+      layout: review
+      permalink: "/reviews/:basename/"
